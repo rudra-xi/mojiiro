@@ -21,7 +21,7 @@ Mojiiro (文字色 — _type & color_) is a curated font-pairing and theme galle
 - **Dynamic OG Images** — Per-pair, per-combo, per-theme, and per-collection Open Graph images generated on demand via `app/og/[type]/[slug]/route.tsx`.
 - **Instant Theme Switching** — Light/dark and theme variants apply via CSS custom properties with no flash.
 - **SEO & Discovery** — Route-level metadata, `sitemap.ts`, and `robots.ts` wired for clean indexing of every pair, combo, theme, and collection.
-- **Zero-Radius / Monochrome Identity** — The UI stays neutral so the typography and theme colors carry the visual weight. The 5-petal wave mark acts as the only ornamental element.
+- **Monochrome Identity** — The UI chrome stays neutral so the typography and theme colors carry the visual weight. The brand mark acts as the only ornamental element.
 
 ---
 
@@ -29,17 +29,17 @@ Mojiiro (文字色 — _type & color_) is a curated font-pairing and theme galle
 
 ### Core Framework & Runtime
 
-- ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white) — App Router with route groups: `(marketing)`, `(discover)`, and `(core)`.
+- ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white) — Next.js 16 App Router with route groups: `(marketing)`, `(discover)`, and `(core)`.
 - ![React](https://img.shields.io/badge/React-%2320232a.svg?logo=react&logoColor=%2361DAFB) — Server Components by default; client components only where interaction requires it.
 - ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff) — Strict typing across data loaders, token helpers, and component props.
 
 ### UI & Styling
 
 - ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-%2338B2AC.svg?logo=tailwind-css&logoColor=white) — Utility-first styling with theme tokens exposed as CSS variables.
-- ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000?logo=shadcnui&logoColor=fff) — Headless primitives under `src/components/ui/` (button, card, command, dialog, popover, select, sheet, tabs, toggle-group, tooltip, etc.).
-- **Zalando Sans** — Loaded via `next/font/google`, self-hosted at build time. Neutral geometric sans for the UI chrome so previewed typefaces stand out.
+- ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000?logo=shadcnui&logoColor=fff) — Components under `src/components/ui/`, built on [Base UI](https://base-ui.com) (`@base-ui/react`): button, card, command, dialog, popover, select, sheet, tabs, toggle-group, tooltip, etc.
+- **Figtree** — Loaded via `next/font/google`, self-hosted at build time. Neutral geometric sans for the UI chrome so previewed typefaces stand out.
 - **CSS Custom Properties** — Theme tokens applied on `<html>` so previews and app chrome share the same palette.
-- **Phosphor Icons** — Weight-controlled icon set for consistent UI affordances.
+- **Hugeicons** — Icon set (`@hugeicons/react` + `@hugeicons/core-free-icons`) for consistent UI affordances.
 
 ### Tooling
 
@@ -87,13 +87,21 @@ mojiiro/
 │   │   ├── robots.ts
 │   │   ├── sitemap.ts
 │   │   ├── layout.tsx
+│   │   ├── provider.tsx
 │   │   ├── globals.css
+│   │   ├── utilities.css
 │   │   ├── icon.svg
 │   │   ├── favicon.ico
 │   │   └── apple-icon.png
 │   ├── components/
 │   │   ├── mojiiro/              # App-level chrome & shared shell
-│   │   │   └── browse-shell.tsx
+│   │   │   ├── browse-shell.tsx
+│   │   │   ├── site-header.tsx
+│   │   │   ├── site-footer.tsx
+│   │   │   ├── nav-links.tsx
+│   │   │   ├── logo.tsx
+│   │   │   ├── theme-provider.tsx
+│   │   │   └── theme-toggle.tsx
 │   │   ├── marketing/            # Landing + about components
 │   │   ├── discover/
 │   │   │   ├── shared/           # Filter bar, search, empty state, pagination
@@ -104,8 +112,8 @@ mojiiro/
 │   │   ├── playground/           # Picker, canvas, controls, token editor, export bar
 │   │   └── ui/                   # shadcn primitives
 │   └── lib/
-│       └── utils.ts              # Shared helpers + `cn`
-├── public/                       # Static assets (preview.png, og-image.jpg)
+│       └── utils.ts              # `cn` helper re-export
+├── public/                       # Static assets
 ├── biome.json                    # Lint + format rules
 ├── next.config.ts                # Next config
 └── package.json
@@ -129,13 +137,13 @@ mojiiro/
    `app/og/[type]/[slug]/route.tsx` generates Open Graph images for pairs, combos, themes, and collections. Sharing a specific theme or pairing produces a matching card instead of a generic site image.
 
 6. **Metadata Template with Absolute Fallback**
-   `layout.tsx` uses `title.template` (`%s | Mojiiro`) plus an `absolute` fallback so nested routes get consistent titles while the root can still override cleanly.
+   `layout.tsx` sets `metadataBase` and uses `title.template` (`%s | Mojiiro`) plus an `absolute` fallback so nested routes get consistent titles while the root can still override cleanly. App icons come from the file conventions (`icon.svg`, `favicon.ico`, `apple-icon.png`) under `src/app/`.
 
 7. **Playground as a Composition Layer**
    The playground doesn't duplicate preview components; it composes the same pair and theme previews with local state, so what users see while tweaking is exactly what they get on detail pages.
 
 8. **Neutral App Chrome**
-   The global UI uses Zalando Sans and monochrome surfaces so the previewed typefaces and theme palettes are the focus. The 5-petal wave mark is the only decorative brand element and scales down cleanly to a favicon.
+   The global UI uses Figtree and monochrome surfaces so the previewed typefaces and theme palettes are the focus. The brand mark is the only decorative element and scales down cleanly to a favicon.
 
 ---
 
@@ -184,7 +192,7 @@ Current version: **v0.1.0 — Foundation**
 
 ### Prerequisites
 
-- ![Node.js](https://img.shields.io/badge/Node.js-6DA55F?logo=node.js&logoColor=white) — `v20.0.0` or higher
+- ![Node.js](https://img.shields.io/badge/Node.js-6DA55F?logo=node.js&logoColor=white) — `v20.9.0` or higher (required by Next.js 16)
 - ![Bun](https://img.shields.io/badge/Bun-000?logo=bun&logoColor=fff) — Package manager and script runner
 
 ### Installation
