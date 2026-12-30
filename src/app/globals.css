@@ -117,6 +117,17 @@
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
 
+::-webkit-scrollbar {
+  width: 2px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
