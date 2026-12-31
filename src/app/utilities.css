@@ -1,0 +1,332 @@
+/* ==========================================================================
+   FLEX SHORTHAND UTILITIES
+
+   Naming rules:
+   - `f` prefix = flex utility.
+   - x axis  = horizontal (justify-content).
+   - y axis  = vertical (align-items).
+   - `fj-*`  = justify-content.
+   - `fa-*`  = align-items.
+   - `fs-*`  = align-self.
+   ========================================================================== */
+
+/* --- 1. Flex Containers --- */
+@utility fc {
+	@apply flex items-center justify-center;
+}
+@utility fcx {
+	@apply flex justify-center;
+}
+@utility fcy {
+	@apply flex items-center;
+}
+@utility fr {
+	@apply flex flex-row;
+}
+@utility frr {
+	@apply flex flex-row-reverse;
+}
+@utility fcol {
+	@apply flex flex-col;
+}
+@utility fcolr {
+	@apply flex flex-col-reverse;
+}
+@utility fwrap {
+	@apply flex flex-wrap;
+}
+
+/* --- 2. Axis Alignment --- */
+/* justify-content (x axis) */
+@utility fj-start {
+	@apply flex justify-start;
+}
+@utility fj-center {
+	@apply flex justify-center;
+}
+@utility fj-end {
+	@apply flex justify-end;
+}
+@utility fj-between {
+	@apply flex justify-between;
+}
+@utility fj-around {
+	@apply flex justify-around;
+}
+@utility fj-evenly {
+	@apply flex justify-evenly;
+}
+
+/* align-items (y axis) */
+@utility fa-start {
+	@apply flex items-start;
+}
+@utility fa-center {
+	@apply flex items-center;
+}
+@utility fa-end {
+	@apply flex items-end;
+}
+@utility fa-stretch {
+	@apply flex items-stretch;
+}
+@utility fa-baseline {
+	@apply flex items-baseline;
+}
+
+/* align-self */
+@utility fs-start {
+	@apply self-start;
+}
+@utility fs-center {
+	@apply self-center;
+}
+@utility fs-end {
+	@apply self-end;
+}
+@utility fs-stretch {
+	@apply self-stretch;
+}
+@utility fs-auto {
+	@apply self-auto;
+}
+
+/* --- 3. Common Composites --- */
+@utility fcb {
+	@apply flex items-center justify-between;
+}
+@utility fcar {
+	@apply flex items-center justify-around;
+}
+@utility fcev {
+	@apply flex items-center justify-evenly;
+}
+@utility fcolc {
+	@apply flex flex-col items-center justify-center;
+}
+@utility fcol-start {
+	@apply flex flex-col items-start justify-start;
+}
+@utility fcol-end {
+	@apply flex flex-col items-end justify-end;
+}
+@utility fcbcol {
+	@apply flex flex-col items-center justify-between;
+}
+
+/* --- 4. Wrap Layouts --- */
+@utility fwc {
+	@apply flex flex-wrap items-center justify-center;
+}
+@utility fws {
+	@apply flex flex-wrap items-start justify-start;
+}
+@utility fwe {
+	@apply flex flex-wrap items-end justify-end;
+}
+@utility fwb {
+	@apply flex flex-wrap items-center justify-between;
+}
+@utility flist {
+	@apply flex flex-wrap items-center gap-4;
+}
+
+/* --- 5. Flex Gaps --- */
+/* Row, vertically centered */
+@utility fg1 {
+	@apply flex items-center gap-1;
+}
+@utility fg1_5 {
+	@apply flex items-center gap-1.5;
+}
+@utility fg2 {
+	@apply flex items-center gap-2;
+}
+@utility fg2_5 {
+	@apply flex items-center gap-2.5;
+}
+@utility fg3 {
+	@apply flex items-center gap-3;
+}
+@utility fg4 {
+	@apply flex items-center gap-4;
+}
+@utility fg6 {
+	@apply flex items-center gap-6;
+}
+
+/* Column, horizontally centered */
+@utility fcg1 {
+	@apply flex flex-col items-center gap-1;
+}
+@utility fcg2 {
+	@apply flex flex-col items-center gap-2;
+}
+@utility fcg3 {
+	@apply flex flex-col items-center gap-3;
+}
+@utility fcg4 {
+	@apply flex flex-col items-center gap-4;
+}
+@utility fcg6 {
+	@apply flex flex-col items-center gap-6;
+}
+
+/* Column stack, start-aligned */
+@utility fcol1 {
+	@apply flex flex-col gap-1;
+}
+@utility fcol1_5 {
+	@apply flex flex-col gap-1.5;
+}
+@utility fcol2 {
+	@apply flex flex-col gap-2;
+}
+@utility fcol2_5 {
+	@apply flex flex-col gap-2.5;
+}
+@utility fcol3 {
+	@apply flex flex-col gap-3;
+}
+@utility fcol3_5 {
+	@apply flex flex-col gap-3.5;
+}
+@utility fcol4 {
+	@apply flex flex-col gap-4;
+}
+@utility fcol6 {
+	@apply flex flex-col gap-6;
+}
+
+/* --- 6. Item Sizing --- */
+@utility fgrow {
+	@apply flex-1;
+}
+@utility fshrink0 {
+	@apply shrink-0;
+}
+
+/* --- 7. Inline Flex & Overlays --- */
+@utility fi {
+	@apply inline-flex items-center justify-center;
+}
+@utility ficol {
+	@apply inline-flex flex-col items-center justify-center;
+}
+@utility fabs {
+	@apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+	       flex items-center justify-center;
+}
+
+/* --- 8. Full-Width / Full-Screen Blocks --- */
+@utility fwfull {
+	@apply flex items-center justify-center w-full;
+}
+@utility fhfull {
+	@apply flex items-center justify-center h-full;
+}
+@utility fscreen {
+	@apply flex min-h-screen;
+}
+@utility fscreen-center {
+	@apply flex min-h-screen items-center justify-center;
+}
+@utility fscreen-between {
+	@apply flex min-h-screen flex-col justify-between;
+}
+
+/* --- 9. Responsive Row Layouts --- */
+@utility fresp {
+	@apply flex flex-col md:flex-row items-center justify-between gap-4;
+}
+@utility fresp-center {
+	@apply flex flex-col md:flex-row items-center justify-center gap-4;
+}
+@utility fresp-start {
+	@apply flex flex-col md:flex-row items-start justify-start gap-4;
+}
+
+/* ==========================================================================
+   TEXT & TYPOGRAPHY UTILITIES
+   ========================================================================== */
+
+@utility fupper {
+	@apply uppercase tracking-wider;
+}
+@utility fmuted {
+	@apply text-muted-foreground;
+}
+@utility ftext-center {
+	@apply flex items-center justify-center text-center;
+}
+@utility ftext-balance {
+	@apply text-balance;
+}
+
+@utility ftext-3xs {
+	font-size: 0.5625rem;
+	line-height: 0.75rem;
+}
+@utility ftext-2xs {
+	font-size: 0.625rem;
+	line-height: 0.875rem;
+}
+@utility ftext-xs2 {
+	font-size: 0.6875rem;
+	line-height: 1rem;
+}
+
+/* ==========================================================================
+   LAYOUT & PAGE CHROME
+   ========================================================================== */
+
+@utility fcontainer {
+	@apply container max-w-6xl mx-auto;
+}
+@utility fpage-head {
+	@apply flex flex-col gap-1 mb-14;
+}
+@utility fdivider-t {
+	@apply w-full border-t border-border/80;
+}
+@utility fsection-head {
+	@apply flex items-center gap-2 mb-4 ml-4;
+}
+@utility faccent-bar {
+	@apply w-0.5 h-5 bg-primary shrink-0;
+}
+
+/* ==========================================================================
+   CARD / COMPONENT PRESETS
+   ========================================================================== */
+
+@utility fcard-flat {
+	@apply rounded-none border border-secondary/50 bg-card/50 shadow-none;
+}
+@utility fcard-label {
+	@apply text-xs font-medium uppercase tracking-wider text-muted-foreground;
+}
+@utility fbtn {
+	@apply flex items-center justify-center gap-2;
+}
+
+@utility ficon-box {
+	@apply fc size-8 shrink-0 rounded-md
+	       border border-primary/30 bg-primary/10 text-primary;
+}
+@utility ficon-box-lg {
+	@apply fc size-12 shrink-0 rounded-md
+	       border border-primary/30 bg-primary/10 text-primary;
+}
+@utility ficon-box-sm {
+	@apply fc size-7 shrink-0 rounded-md
+	       border border-primary/30 bg-primary/10 text-primary;
+}
+@utility ficon-box-xs {
+	@apply fc size-6 shrink-0 rounded-md
+	       border border-primary/30 bg-primary/10 text-primary;
+}
+@utility ficon-box-2xs {
+	@apply fc size-5 shrink-0 rounded-md
+	       border border-primary/30 bg-primary/10 text-primary;
+}
