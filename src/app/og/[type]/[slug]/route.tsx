@@ -7,7 +7,7 @@ import {
   getThemeBySlug,
 } from "@/utils/data";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 const VALID_TYPES = new Set<ContentType>([
   "pair",
