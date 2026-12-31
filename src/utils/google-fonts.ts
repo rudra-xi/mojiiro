@@ -18,13 +18,15 @@ export async function fetchGoogleFonts(): Promise<GoogleFont[]> {
 
   const res = await fetch(
     `https://www.googleapis.com/webfonts/v1/webfonts?key=${API_KEY}&sort=popularity`,
-    { next: { revalidate: 86400 } },
+    { cache: "no-store" }, // avoid Next data cache (>2MB limit)
   );
+
   if (!res.ok) {
     console.error("Google Fonts API error:", res.status, await res.text());
     return [];
   }
+
   const data = await res.json();
-  cache = data.items ?? [];
-  return cache!;
+  cache = (data.items ?? []) as GoogleFont[];
+  return cache;
 }
