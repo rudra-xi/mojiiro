@@ -8,7 +8,6 @@ import {
   getPairBySlug,
   getThemeBySlug,
 } from "@/utils/data";
-import { BackButton } from "@/components";
 
 export function generateStaticParams() {
   return collections.map((collection) => ({ slug: collection.slug }));
