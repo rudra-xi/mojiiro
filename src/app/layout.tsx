@@ -4,7 +4,13 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import LayoutProvider from "./provider";
 
-const figtree = Figtree({ subsets: ["latin"], variable: "--font-sans" });
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mojiiro.vercel.app"),
@@ -29,6 +35,13 @@ export const metadata: Metadata = {
     "modern UI design",
     "font combinations",
   ],
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+    ],
+    apple: "/apple-icon.png",
+  },
   openGraph: {
     title: "Mojiiro — Type & Color in Harmony",
     description:
@@ -55,17 +68,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       suppressHydrationWarning
       lang="en"
-      className={cn(
-        "h-full",
-        "antialiased dark",
-        "font-sans",
-        figtree.variable,
-      )}
+      className={cn("h-full antialiased font-sans", figtree.variable)}
     >
       <body className="min-h-full flex flex-col">
         <LayoutProvider>{children}</LayoutProvider>
