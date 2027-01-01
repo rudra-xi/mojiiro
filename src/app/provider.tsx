@@ -1,5 +1,6 @@
 "use client";
 
+import { ProgressProvider } from "@bprogress/next/app";
 import { ThemeProvider } from "@/components/mojiiro/theme-provider";
 
 export default function LayoutProvider({
@@ -11,10 +12,17 @@ export default function LayoutProvider({
     <ThemeProvider
       attribute="class"
       defaultTheme="dark"
-      enableSystem
+      enableColorScheme={false}
       disableTransitionOnChange
     >
-      {children}
+      <ProgressProvider
+        height="2px"
+        color="var(--primary)"
+        options={{ showSpinner: false }}
+        shallowRouting
+      >
+        {children}
+      </ProgressProvider>
     </ThemeProvider>
   );
 }
