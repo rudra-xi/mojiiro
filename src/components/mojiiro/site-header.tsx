@@ -49,8 +49,7 @@ export function SiteHeader() {
                 </Button>
               }
             />
-            {/*TODO: h-fit for short menu [ if something added then keep h-auto full menu ]*/}
-            <DrawerContent className="h-auto w-72">
+            <DrawerContent className="h-fit w-72">
               <DrawerHeader className="pb-4">
                 <DrawerTitle
                   render={
